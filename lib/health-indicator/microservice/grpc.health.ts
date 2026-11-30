@@ -225,14 +225,17 @@ export class GRPCHealthIndicator
     service: string,
     options: CheckGRPCServiceOptions<GrpcOptions> = {},
   ) {
+    // `??` for each default, so an option given as `undefined` (e.g. an unset
+    // config value) keeps the default instead of replacing it
     const settings: Required<CheckGRPCServiceOptions> = {
-      package: 'grpc.health.v1',
-      healthServiceCheck: (healthService: GRPCHealthService, service: string) =>
-        lastValueFrom(healthService.check({ service })),
-      healthServiceName: 'Health',
       ...options,
-      // `timeout: undefined` (e.g. an unset config value) keeps the default
+      package: options.package ?? 'grpc.health.v1',
+      healthServiceCheck:
+        options.healthServiceCheck ??
+        ((healthService: GRPCHealthService, service: string) =>
+          lastValueFrom(healthService.check({ service }))),
       timeout: options.timeout ?? 1000,
+      healthServiceName: options.healthServiceName ?? 'Health',
       // Only read `import.meta.dirname` when it is needed: it is not set in a
       // CommonJS bundle, where the app has to pass its own copy of the proto
       protoPath:
