@@ -35,7 +35,7 @@ catalog:
   "husky": "9.1.7"
   "ioredis": "6.1.0"
   "kafkajs": "^2.2.4"
-  "lint-staged": "17.6.2"
+  "lint-staged": "17.6.3"
   "mongoose": "9.13.1"
   "mysql2": "3.24.6"
   "portfinder": "1.0.38"
