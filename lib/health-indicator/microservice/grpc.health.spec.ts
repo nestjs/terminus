@@ -190,6 +190,42 @@ describe('GRPCHealthIndicator', () => {
       });
     });
 
+    it('should use the default timeout when the timeout is undefined', async () => {
+      healthServiceMock.check.mockImplementationOnce((): any => NEVER);
+      const result = await grpc.checkService<GrpcOptions>('grpc', 'test', {
+        timeout: undefined,
+      });
+      expect(result).toEqual({
+        grpc: {
+          status: 'down',
+          message: 'timeout of 1000ms exceeded',
+          responseTime: expect.any(Number),
+        },
+      });
+    });
+
+    it('should use the defaults when package, healthServiceName and healthServiceCheck are undefined', async () => {
+      const result = await grpc.checkService<GrpcOptions>('grpc', 'test', {
+        package: undefined,
+        healthServiceName: undefined,
+        healthServiceCheck: undefined,
+      });
+      expect(clientProxyFactoryMock.create.mock.calls[0][0]).toEqual({
+        options: { package: 'grpc.health.v1', protoPath: expect.anything() },
+        transport: Transport.GRPC,
+      });
+      expect(grpcClientMock.getService.mock.calls[0][0]).toBe('Health');
+      expect(healthServiceMock.check).toHaveBeenCalledWith({ service: 'test' });
+      expect(result).toEqual({
+        grpc: {
+          servingStatus: 'SERVING',
+          status: 'up',
+          statusCode: 1,
+          responseTime: expect.any(Number),
+        },
+      });
+    });
+
     it('should be down when the client cannot be created', async () => {
       clientProxyFactoryMock.create.mockImplementationOnce((): any => {
         throw new Error('ENOENT: no such file or directory');
