@@ -9,6 +9,7 @@ import type * as NestJSMicroservices from '@nestjs/microservices';
 import { lastValueFrom, type Observable } from 'rxjs';
 import { NotServingError } from '../../errors/not-serving.error.js';
 import { loadPackage, type PropType } from '../../utils/index.js';
+import { omitUndefined } from '../../utils/omitUndefined.js';
 import { HealthIndicatorService } from '../service/health-indicator.service.js';
 
 /**
@@ -231,7 +232,8 @@ export class GRPCHealthIndicator
         lastValueFrom(healthService.check({ service })),
       timeout: 1000,
       healthServiceName: 'Health',
-      ...options,
+      // Makes sure an `undefined` option doesn't override the default
+      ...omitUndefined(options),
       // Only read `import.meta.dirname` when it is needed: it is not set in a
       // CommonJS bundle, where the app has to pass its own copy of the proto
       protoPath:
