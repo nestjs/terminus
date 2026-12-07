@@ -1,5 +1,6 @@
 import { Injectable, type OnModuleInit, Scope } from '@nestjs/common';
 import type * as NestJSMicroservices from '@nestjs/microservices';
+import { ignoreErrors } from '../../utils/ignoreErrors.js';
 import { loadPackage, type PropType, isError } from '../../utils/index.js';
 import { HealthIndicatorService } from '../service/health-indicator.service.js';
 
@@ -69,14 +70,15 @@ export class MicroserviceHealthIndicator implements OnModuleInit {
     MicroserviceClientOptions extends MicroserviceOptionsLike,
   >(
     options: MicroserviceHealthIndicatorOptions<MicroserviceClientOptions>,
+    signal: AbortSignal,
   ): Promise<void> {
     const { ClientProxyFactory } = await this.loadMicroservices();
+    signal.throwIfAborted();
+
     const client = ClientProxyFactory.create(options);
-    try {
-      await client.connect();
-    } finally {
-      await client.close();
-    }
+    // The signal fires once the attempt settles or times out, even while `connect()` still hangs
+    signal.addEventListener('abort', () => ignoreErrors(() => client.close()));
+    await client.connect();
   }
 
   /**
@@ -99,7 +101,7 @@ export class MicroserviceHealthIndicator implements OnModuleInit {
   ) {
     return this.healthIndicatorService
       .check(key)
-      .attempt(async () => {
+      .attempt(async ({ signal }) => {
         const { Transport } = await this.loadMicroservices();
 
         // A probe only connects, so it must be cheap and leave nothing behind:
@@ -119,7 +121,7 @@ export class MicroserviceHealthIndicator implements OnModuleInit {
           };
 
         try {
-          await this.pingMicroservice(clientOptions);
+          await this.pingMicroservice(clientOptions, signal);
         } catch (err) {
           throw isError(err) ? err : new Error(`${key} is not available`);
         }
