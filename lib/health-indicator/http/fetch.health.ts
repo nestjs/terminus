@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { errorMessage } from '../../utils/errorMessage.js';
+import { ignoreErrors } from '../../utils/ignoreErrors.js';
 import { ResponseStatusError } from '../../errors/response-status.error.js';
 import { HealthIndicatorService } from '../service/health-indicator.service.js';
 
@@ -201,11 +202,7 @@ function withCause(err: unknown) {
 
 /** An unread fetch body holds its socket until GC; release it. */
 async function discardBody(response: any) {
-  if (typeof response?.body?.cancel === 'function' && !response.bodyUsed) {
-    try {
-      await response.body.cancel();
-    } catch {
-      // Cleanup failures do not change the response's health result.
-    }
+  if (response?.body instanceof ReadableStream && !response.bodyUsed) {
+    await ignoreErrors(() => response.body.cancel());
   }
 }

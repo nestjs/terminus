@@ -126,32 +126,26 @@ describe('FetchHealthIndicator#pingCheck with verify', () => {
     expect(cancel).toHaveBeenCalledOnce();
   });
 
-  it.each([
-    { outcome: 'returns synchronously', cancel: () => undefined },
-    {
-      outcome: 'throws synchronously',
-      cancel: () => {
-        throw new Error('cleanup failed');
-      },
-    },
-    {
-      outcome: 'rejects',
-      cancel: async () => {
-        throw new Error('cleanup failed');
-      },
-    },
-  ])(
-    'keeps a healthy result when optional cleanup $outcome',
-    async ({ cancel }) => {
-      const cleanup = vi.fn(cancel);
-      const result = await indicator.pingCheck('dep', `${base}/ok`, {
-        fetch: async () => ({ status: 200, body: { cancel: cleanup } }),
-      });
+  it('keeps a healthy result when cancelling the stream fails', async () => {
+    const cancel = () => {
+      throw new Error('cleanup failed');
+    };
+    const result = await indicator.pingCheck('dep', `${base}/ok`, {
+      fetch: async () => new Response(new ReadableStream({ cancel })),
+    });
 
-      expect(result.dep).toMatchObject({ status: 'up' });
-      expect(cleanup).toHaveBeenCalledOnce();
-    },
-  );
+    expect(result.dep).toMatchObject({ status: 'up' });
+  });
+
+  it('leaves a body that is not a stream alone', async () => {
+    const cancel = vi.fn();
+    const result = await indicator.pingCheck('dep', `${base}/ok`, {
+      fetch: async () => ({ status: 200, body: { cancel } }),
+    });
+
+    expect(result.dep).toMatchObject({ status: 'up' });
+    expect(cancel).not.toHaveBeenCalled();
+  });
 
   it('is up when verify returns true', async () => {
     const result = await indicator.pingCheck('dep', `${base}/ok`, {
