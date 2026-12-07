@@ -7,7 +7,6 @@ import { HealthController } from './health.controller';
   imports: [
     TypeOrmModule.forRoot({
       type: 'mysql',
-      connectorPackage: 'mysql2',
       host: 'localhost',
       port: 3306,
       username: 'root',

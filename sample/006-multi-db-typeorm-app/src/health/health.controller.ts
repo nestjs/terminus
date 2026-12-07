@@ -5,15 +5,15 @@ import {
   TypeOrmHealthIndicator,
 } from '@nestjs/terminus';
 import { InjectConnection } from '@nestjs/typeorm';
-import { Connection } from 'typeorm';
+import { DataSource } from 'typeorm';
 
 @Controller('health')
 export class HealthController {
   constructor(
     @InjectConnection('db1Connection')
-    private db1Connection: Connection,
+    private db1Connection: DataSource,
     @InjectConnection('db2Connection')
-    private db2Connection: Connection,
+    private db2Connection: DataSource,
     private health: HealthCheckService,
     private db: TypeOrmHealthIndicator,
   ) {}
