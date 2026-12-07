@@ -1,6 +1,17 @@
 packages:
   - 'sample/**'
 
+linkWorkspacePackages: true
+autoInstallPeers: false
+
+allowBuilds:
+  '@prisma/client': true
+  '@prisma/engines': true
+  '@scarf/scarf': false
+  esbuild: true
+  prisma: true
+  protobufjs: false
+
 catalog:
   "@commitlint/cli": "21.3.0"
   "@commitlint/config-angular": "21.3.0"
