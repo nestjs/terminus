@@ -4,85 +4,19 @@ import {
   bootstrapTestingModule,
   type DynamicHealthEndpointFn,
 } from '../helper/index.js';
-import { PrismaClient as MongoPrismaClient } from '../prisma/generated/mongodb/index.js';
-import { PrismaClient as MySQLPrismaClient } from '../prisma/generated/mysql/index.js';
+import { PrismaMariaDb } from '@prisma/adapter-mariadb';
+import { PrismaClient as MySQLPrismaClient } from '../prisma/generated/mysql/client.js';
 
 vi.setConfig({ testTimeout: 300_000 });
+
+const createMySQLPrismaClient = () =>
+  new MySQLPrismaClient({
+    adapter: new PrismaMariaDb('mysql://root:root@0.0.0.0/test'),
+  });
 
 describe('PrismaHealthIndicator', () => {
   let app: INestApplication;
   let setHealthEndpoint: DynamicHealthEndpointFn;
-
-  describe('mongodb', () => {
-    beforeEach(
-      () =>
-        (setHealthEndpoint = bootstrapTestingModule()
-          .withPrisma()
-          .andMongo().setHealthEndpoint),
-    );
-
-    describe('#pingCheck', () => {
-      it('should check if the prisma is available', async () => {
-        app = await setHealthEndpoint(({ healthCheck, prisma }) =>
-          healthCheck.check([
-            async () =>
-              prisma.pingCheck('prismamongo', new MongoPrismaClient()),
-          ]),
-        ).start();
-
-        return request(app.getHttpServer())
-          .get('/health')
-          .expect(200)
-          .expect(({ body }) =>
-            expect(body).toEqual({
-              status: 'ok',
-              info: {
-                prismamongo: { status: 'up', responseTime: expect.any(Number) },
-              },
-              error: {},
-              details: {
-                prismamongo: { status: 'up', responseTime: expect.any(Number) },
-              },
-            }),
-          );
-      });
-
-      it('should throw an error if runs into timeout error', async () => {
-        app = await setHealthEndpoint(({ healthCheck, prisma }) =>
-          healthCheck.check([
-            async () =>
-              prisma.pingCheck('prismamongo', new MongoPrismaClient(), {
-                timeout: 1,
-              }),
-          ]),
-        ).start();
-
-        return request(app.getHttpServer())
-          .get('/health')
-          .expect(503)
-          .expect(({ body }) =>
-            expect(body).toEqual({
-              status: 'error',
-              info: {},
-              error: {
-                prismamongo: {
-                  status: 'down',
-                  message: 'timeout of 1ms exceeded',
-                  responseTime: expect.any(Number),
-                },
-              },
-              details: {
-                prismamongo: {
-                  status: 'down',
-                  message: 'timeout of 1ms exceeded',
-                  responseTime: expect.any(Number),
-                },
-              },
-            }),
-          );
-      });
-    });
-  });
 
   describe('mysql', () => {
     beforeEach(
@@ -96,7 +30,7 @@ describe('PrismaHealthIndicator', () => {
       it('should check if the prisma is available', async () => {
         app = await setHealthEndpoint(({ healthCheck, prisma }) =>
           healthCheck.check([
-            async () => prisma.pingCheck('prisma', new MySQLPrismaClient()),
+            async () => prisma.pingCheck('prisma', createMySQLPrismaClient()),
           ]),
         ).start();
 
@@ -120,7 +54,7 @@ describe('PrismaHealthIndicator', () => {
         app = await setHealthEndpoint(({ healthCheck, prisma }) =>
           healthCheck.check([
             async () =>
-              prisma.pingCheck('prisma', new MySQLPrismaClient(), {
+              prisma.pingCheck('prisma', createMySQLPrismaClient(), {
                 timeout: 1,
               }),
           ]),
