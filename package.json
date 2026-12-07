@@ -244,6 +244,13 @@
         "minimumReleaseAge": "7 days",
         "internalChecksFilter": "strict",
         "automerge": true
+      },
+      {
+        "description": "Update all MikroORM packages in one PR: @mikro-orm/nestjs only accepts the matching @mikro-orm/core major.",
+        "matchPackageNames": [
+          "@mikro-orm/**"
+        ],
+        "groupName": "mikro-orm"
       }
     ]
   },
