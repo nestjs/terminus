@@ -9,7 +9,6 @@ import { HealthController } from './health.controller.js';
       name: 'db1Connection',
       useFactory: () => ({
         type: 'mysql',
-        connectorPackage: 'mysql2',
         host: 'localhost',
         port: 3306,
         username: 'root',
@@ -22,7 +21,6 @@ import { HealthController } from './health.controller.js';
       name: 'db2Connection',
       useFactory: () => ({
         type: 'mysql',
-        connectorPackage: 'mysql2',
         host: 'localhost',
         port: 3307,
         username: 'root',
