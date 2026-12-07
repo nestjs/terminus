@@ -1,5 +1,6 @@
 import { Injectable, type OnModuleInit, Scope } from '@nestjs/common';
 import type * as NestJSMicroservices from '@nestjs/microservices';
+import { ignoreErrors } from '../../utils/ignoreErrors.js';
 import { loadPackage, type PropType, isError } from '../../utils/index.js';
 import { HealthIndicatorService } from '../service/health-indicator.service.js';
 
@@ -72,25 +73,12 @@ export class MicroserviceHealthIndicator implements OnModuleInit {
     signal: AbortSignal,
   ): Promise<void> {
     const { ClientProxyFactory } = await this.loadMicroservices();
-    const client = ClientProxyFactory.create(options);
+    signal.throwIfAborted();
 
-    let closed: Promise<unknown> | undefined;
-    const close = () => (closed ??= Promise.resolve(client.close()));
-    // The attempt gives up on timeout while `connect()` can still be pending
-    // (e.g. for minutes on a host that drops the SYN): close the client then,
-    // or every probe leaves one more connecting client behind
-    const onAbort = () => void close().catch(() => undefined);
-    if (signal.aborted) {
-      onAbort();
-    } else {
-      signal.addEventListener('abort', onAbort, { once: true });
-    }
-    try {
-      await client.connect();
-    } finally {
-      signal.removeEventListener('abort', onAbort);
-      await close();
-    }
+    const client = ClientProxyFactory.create(options);
+    // The signal fires once the attempt settles or times out, even while `connect()` still hangs
+    signal.addEventListener('abort', () => ignoreErrors(() => client.close()));
+    await client.connect();
   }
 
   /**
