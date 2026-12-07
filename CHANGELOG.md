@@ -1,5 +1,15 @@
 # Changelog
 
+## [12.2.1](https://github.com/nestjs/terminus/compare/12.2.0...12.2.1) (2026-12-07)
+
+### Bug Fixes
+
+* **grpc:** create a single client for concurrent checks with the same key ([#2858](https://github.com/nestjs/terminus/issues/2858)) ([fb888b6](https://github.com/nestjs/terminus/commit/fb888b646adde24e4a6c2010f799cbdb9722e71c))
+* **grpc:** keep the defaults when package, healthServiceName or healthServiceCheck are undefined ([1b33595](https://github.com/nestjs/terminus/commit/1b335955b508e2253bdf550a6e1a893b4ab73114))
+* **grpc:** use the default timeout when the timeout option is undefined ([3449871](https://github.com/nestjs/terminus/commit/34498717982ffea4fe6ae3e8da95edd56c759719))
+* **http:** preserve fetch health results during body cleanup ([b35152c](https://github.com/nestjs/terminus/commit/b35152ced6f904437b26e864d87507c5ef5097c5))
+* **microservice:** close the client when the ping check times out ([a05f9b6](https://github.com/nestjs/terminus/commit/a05f9b613e62075abe081fab63095ea24b04d480))
+
 # [12.2.0](https://github.com/nestjs/terminus/compare/12.1.0...12.2.0) (2026-11-16)
 
 ### Bug Fixes
