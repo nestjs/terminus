@@ -90,6 +90,7 @@
     "@nestjs/swagger": "catalog:",
     "@nestjs/testing": "catalog:",
     "@nestjs/typeorm": "catalog:",
+    "@prisma/adapter-mariadb": "catalog:",
     "@prisma/client": "catalog:",
     "@release-it/conventional-changelog": "catalog:",
     "@types/express": "catalog:",

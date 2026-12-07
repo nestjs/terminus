@@ -15,6 +15,7 @@
     "@nestjs/core": "catalog:",
     "@nestjs/platform-express": "catalog:",
     "@nestjs/terminus": "link:../../",
+    "@prisma/adapter-pg": "catalog:",
     "@prisma/client": "catalog:",
     "prisma": "catalog:",
     "reflect-metadata": "catalog:",

@@ -204,9 +204,6 @@ export function bootstrapTestingModule(
       andMySql: () => {
         return { setHealthEndpoint };
       },
-      andMongo: () => {
-        return { setHealthEndpoint };
-      },
     };
   }
 
