@@ -9,6 +9,7 @@ import type * as NestJSMicroservices from '@nestjs/microservices';
 import { lastValueFrom, type Observable } from 'rxjs';
 import { NotServingError } from '../../errors/not-serving.error.js';
 import { loadPackage, type PropType } from '../../utils/index.js';
+import { omitUndefined } from '../../utils/omitUndefined.js';
 import { HealthIndicatorService } from '../service/health-indicator.service.js';
 
 /**
@@ -225,17 +226,14 @@ export class GRPCHealthIndicator
     service: string,
     options: CheckGRPCServiceOptions<GrpcOptions> = {},
   ) {
-    // `??` for each default, so an option given as `undefined` (e.g. an unset
-    // config value) keeps the default instead of replacing it
     const settings: Required<CheckGRPCServiceOptions> = {
-      ...options,
-      package: options.package ?? 'grpc.health.v1',
-      healthServiceCheck:
-        options.healthServiceCheck ??
-        ((healthService: GRPCHealthService, service: string) =>
-          lastValueFrom(healthService.check({ service }))),
-      timeout: options.timeout ?? 1000,
-      healthServiceName: options.healthServiceName ?? 'Health',
+      package: 'grpc.health.v1',
+      healthServiceCheck: (healthService: GRPCHealthService, service: string) =>
+        lastValueFrom(healthService.check({ service })),
+      timeout: 1000,
+      healthServiceName: 'Health',
+      // Makes sure an `undefined` option doesn't override the default
+      ...omitUndefined(options),
       // Only read `import.meta.dirname` when it is needed: it is not set in a
       // CommonJS bundle, where the app has to pass its own copy of the proto
       protoPath:
