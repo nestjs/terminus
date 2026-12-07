@@ -19,6 +19,11 @@ beforeAll(async () => {
     req.on('close', () => !res.writableEnded && aborted++);
     if (req.url === '/slow') return void setTimeout(() => res.end(), 2000);
     if (req.url === '/down') return void res.writeHead(503).end('nope');
+    if (req.url === '/json') {
+      return void res
+        .writeHead(200, { 'Content-Type': 'application/json' })
+        .end(JSON.stringify({ ready: true, cancel: true }));
+    }
     res.writeHead(req.url === '/empty' ? 204 : 200).end('woof');
   });
   await new Promise<void>((r) => server.listen(0, r));
@@ -96,6 +101,58 @@ describe.each(Object.entries(clients))(
 );
 
 describe('FetchHealthIndicator#pingCheck with verify', () => {
+  it('does not treat a cancel property in a decoded JSON body as stream cleanup', async () => {
+    const result = await indicator.pingCheck('dep', `${base}/json`, {
+      fetch: async (url, init) => {
+        const response = await fetch(url, init);
+        return {
+          status: response.status,
+          body: (await response.json()) as { ready: boolean; cancel: boolean },
+        };
+      },
+      verify: ({ body }) => body.ready,
+    });
+
+    expect(result.dep).toMatchObject({ status: 'up' });
+  });
+
+  it('cancels an unread response stream', async () => {
+    const cancel = vi.fn();
+    const result = await indicator.pingCheck('dep', `${base}/ok`, {
+      fetch: async () => new Response(new ReadableStream({ cancel })),
+    });
+
+    expect(result.dep).toMatchObject({ status: 'up' });
+    expect(cancel).toHaveBeenCalledOnce();
+  });
+
+  it.each([
+    { outcome: 'returns synchronously', cancel: () => undefined },
+    {
+      outcome: 'throws synchronously',
+      cancel: () => {
+        throw new Error('cleanup failed');
+      },
+    },
+    {
+      outcome: 'rejects',
+      cancel: async () => {
+        throw new Error('cleanup failed');
+      },
+    },
+  ])(
+    'keeps a healthy result when optional cleanup $outcome',
+    async ({ cancel }) => {
+      const cleanup = vi.fn(cancel);
+      const result = await indicator.pingCheck('dep', `${base}/ok`, {
+        fetch: async () => ({ status: 200, body: { cancel: cleanup } }),
+      });
+
+      expect(result.dep).toMatchObject({ status: 'up' });
+      expect(cleanup).toHaveBeenCalledOnce();
+    },
+  );
+
   it('is up when verify returns true', async () => {
     const result = await indicator.pingCheck('dep', `${base}/ok`, {
       verify: async (res) => (await res.text()) === 'woof',

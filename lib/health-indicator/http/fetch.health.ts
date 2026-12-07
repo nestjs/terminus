@@ -201,7 +201,11 @@ function withCause(err: unknown) {
 
 /** An unread fetch body holds its socket until GC; release it. */
 async function discardBody(response: any) {
-  if (response?.body?.cancel && !response.bodyUsed) {
-    await response.body.cancel().catch(() => undefined);
+  if (typeof response?.body?.cancel === 'function' && !response.bodyUsed) {
+    try {
+      await response.body.cancel();
+    } catch {
+      // Cleanup failures do not change the response's health result.
+    }
   }
 }
