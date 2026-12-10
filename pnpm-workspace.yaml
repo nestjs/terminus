@@ -48,7 +48,7 @@ catalog:
   "ioredis": "6.1.1"
   "kafkajs": "^2.2.4"
   "lint-staged": "17.6.3"
-  "mongoose": "9.13.1"
+  "mongoose": "9.13.2"
   "mysql2": "3.26.0"
   "portfinder": "1.0.38"
   "oxfmt": "0.81.0"
