@@ -41,8 +41,6 @@ export class MemoryHealthIndicator {
   ): HealthCheckAttempt<Key> {
     const threshold = toBytes(heapUsedThreshold, 'Heap threshold');
     return this.healthIndicatorService.check(key).attempt(() => {
-      // Written as `!(used <= threshold)`, not `threshold < used`, so a `NaN` threshold
-      // (e.g. `Number(process.env.MAX_HEAP)` with the variable unset) must fail instead of passing
       if (!(process.memoryUsage().heapUsed <= threshold)) {
         throw new Error(STORAGE_EXCEEDED('heap'));
       }
