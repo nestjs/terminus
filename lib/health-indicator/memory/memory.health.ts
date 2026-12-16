@@ -73,7 +73,6 @@ export class MemoryHealthIndicator {
   ): HealthCheckAttempt<Key> {
     const threshold = toBytes(rssThreshold, 'RSS threshold');
     return this.healthIndicatorService.check(key).attempt(() => {
-      // See `checkHeap()`
       if (!(process.memoryUsage().rss <= threshold)) {
         throw new Error(STORAGE_EXCEEDED('rss'));
       }
