@@ -41,7 +41,7 @@ export class MemoryHealthIndicator {
   ): HealthCheckAttempt<Key> {
     const threshold = toBytes(heapUsedThreshold, 'Heap threshold');
     return this.healthIndicatorService.check(key).attempt(() => {
-      if (threshold < process.memoryUsage().heapUsed) {
+      if (!(process.memoryUsage().heapUsed <= threshold)) {
         throw new Error(STORAGE_EXCEEDED('heap'));
       }
     });
@@ -71,7 +71,7 @@ export class MemoryHealthIndicator {
   ): HealthCheckAttempt<Key> {
     const threshold = toBytes(rssThreshold, 'RSS threshold');
     return this.healthIndicatorService.check(key).attempt(() => {
-      if (threshold < process.memoryUsage().rss) {
+      if (!(process.memoryUsage().rss <= threshold)) {
         throw new Error(STORAGE_EXCEEDED('rss'));
       }
     });

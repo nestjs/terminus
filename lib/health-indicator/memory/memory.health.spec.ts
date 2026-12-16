@@ -78,6 +78,34 @@ describe('MemoryHealthIndicator', () => {
     });
   });
 
+  describe('invalid thresholds', () => {
+    // `Number(process.env.MAX_HEAP_BYTES)` is `NaN` when the variable is not set
+    it('is down when the heap threshold is NaN', async () => {
+      expect(await memory.checkHeap('heap', NaN)).toEqual({
+        heap: {
+          status: 'down',
+          message: 'Used heap exceeded the set threshold',
+          responseTime: expect.any(Number),
+        },
+      });
+    });
+
+    it('is down when the RSS threshold is NaN', async () => {
+      expect(await memory.checkRSS('rss', NaN)).toEqual({
+        rss: {
+          status: 'down',
+          message: 'Used rss exceeded the set threshold',
+          responseTime: expect.any(Number),
+        },
+      });
+    });
+
+    it('is still up when the threshold is Infinity (no limit)', async () => {
+      expect((await memory.checkHeap('heap', Infinity)).heap.status).toBe('up');
+      expect((await memory.checkRSS('rss', Infinity)).rss.status).toBe('up');
+    });
+  });
+
   describe('#checkRSS', () => {
     it('is up below the threshold', async () => {
       expect(await memory.checkRSS('rss', 250 * MB)).toEqual({
