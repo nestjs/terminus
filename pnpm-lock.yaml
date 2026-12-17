@@ -304,8 +304,8 @@ catalogs:
       specifier: 4.18.1
       version: 4.18.1
     mongoose:
-      specifier: 9.13.3
-      version: 9.13.3
+      specifier: 9.13.4
+      version: 9.13.4
     mysql2:
       specifier: 3.26.1
       version: 3.26.1
@@ -406,7 +406,7 @@ importers:
         version: 12.6.3(@grpc/grpc-js@1.14.7)(@nestjs/common@12.6.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@11.0.0))(@nestjs/core@12.6.3)(amqp-connection-manager@5.0.1(amqplib@2.4.3))(amqplib@2.4.3)(ioredis@6.1.1(supports-color@11.0.0))(kafkajs@2.2.4)(reflect-metadata@0.2.2)(rxjs@7.8.2)
       '@nestjs/mongoose':
         specifier: 'catalog:'
-        version: 12.0.2(@nestjs/common@12.6.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@11.0.0))(@nestjs/core@12.6.3)(mongoose@9.13.3)(rxjs@7.8.2)
+        version: 12.0.2(@nestjs/common@12.6.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@11.0.0))(@nestjs/core@12.6.3)(mongoose@9.13.4)(rxjs@7.8.2)
       '@nestjs/platform-express':
         specifier: 'catalog:'
         version: 12.6.3(@nestjs/common@12.6.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@11.0.0))(@nestjs/core@12.6.3)(rxjs@7.8.2)(supports-color@11.0.0)
@@ -469,7 +469,7 @@ importers:
         version: 17.7.0
       mongoose:
         specifier: 'catalog:'
-        version: 9.13.3
+        version: 9.13.4
       mysql2:
         specifier: 'catalog:'
         version: 3.26.1(@types/node@26.6.11)
@@ -575,7 +575,7 @@ importers:
         version: 12.6.3(@nestjs/common@12.6.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@11.0.0))(@nestjs/microservices@12.6.3)(@nestjs/platform-express@12.6.3)(reflect-metadata@0.2.2)(rxjs@7.8.2)
       '@nestjs/mongoose':
         specifier: 'catalog:'
-        version: 12.0.2(@nestjs/common@12.6.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@11.0.0))(@nestjs/core@12.6.3)(mongoose@9.13.3)(rxjs@7.8.2)
+        version: 12.0.2(@nestjs/common@12.6.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@11.0.0))(@nestjs/core@12.6.3)(mongoose@9.13.4)(rxjs@7.8.2)
       '@nestjs/platform-express':
         specifier: 'catalog:'
         version: 12.6.3(@nestjs/common@12.6.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@11.0.0))(@nestjs/core@12.6.3)(rxjs@7.8.2)(supports-color@11.0.0)
@@ -584,7 +584,7 @@ importers:
         version: link:../..
       mongoose:
         specifier: 'catalog:'
-        version: 9.13.3
+        version: 9.13.4
       reflect-metadata:
         specifier: 'catalog:'
         version: 0.2.2
@@ -870,7 +870,7 @@ importers:
         version: 12.6.3(@nestjs/common@12.6.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@11.0.0))(@nestjs/microservices@12.6.3)(@nestjs/platform-express@12.6.3)(reflect-metadata@0.2.2)(rxjs@7.8.2)
       '@nestjs/mongoose':
         specifier: 'catalog:'
-        version: 12.0.2(@nestjs/common@12.6.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@11.0.0))(@nestjs/core@12.6.3)(mongoose@9.13.3)(rxjs@7.8.2)
+        version: 12.0.2(@nestjs/common@12.6.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@11.0.0))(@nestjs/core@12.6.3)(mongoose@9.13.4)(rxjs@7.8.2)
       '@nestjs/platform-express':
         specifier: 'catalog:'
         version: 12.6.3(@nestjs/common@12.6.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@11.0.0))(@nestjs/core@12.6.3)(rxjs@7.8.2)(supports-color@11.0.0)
@@ -879,7 +879,7 @@ importers:
         version: link:../..
       mongoose:
         specifier: 'catalog:'
-        version: 9.13.3
+        version: 9.13.4
       reflect-metadata:
         specifier: 'catalog:'
         version: 0.2.2
@@ -4104,8 +4104,8 @@ packages:
       socks:
         optional: true
 
-  mongoose@9.13.3:
-    resolution: {integrity: sha512-sj+kV9KhmWNzLUPWfTTOYp9CXDYGDCzNncf7teP1kZDnPQBoBOOrBwpPgnVX0Rk7cq1dLn38w253Urxk4VDm8A==}
+  mongoose@9.13.4:
+    resolution: {integrity: sha512-i7SGOvBc6eFxO/aDwNH8LpxFDXqcYPsmcQYuZ65xvYW2n5HILHGjj9HRICzqa5S7eHN3aPdmY1dDP3feGMHGdw==}
     engines: {node: '>=20.19.0'}
 
   mpath@0.9.0:
@@ -5803,11 +5803,11 @@ snapshots:
       ioredis: 6.1.1(supports-color@11.0.0)
       kafkajs: 2.2.4
 
-  '@nestjs/mongoose@12.0.2(@nestjs/common@12.6.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@11.0.0))(@nestjs/core@12.6.3)(mongoose@9.13.3)(rxjs@7.8.2)':
+  '@nestjs/mongoose@12.0.2(@nestjs/common@12.6.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@11.0.0))(@nestjs/core@12.6.3)(mongoose@9.13.4)(rxjs@7.8.2)':
     dependencies:
       '@nestjs/common': 12.6.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@11.0.0)
       '@nestjs/core': 12.6.3(@nestjs/common@12.6.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@11.0.0))(@nestjs/microservices@12.6.3)(@nestjs/platform-express@12.6.3)(reflect-metadata@0.2.2)(rxjs@7.8.2)
-      mongoose: 9.13.3
+      mongoose: 9.13.4
       rxjs: 7.8.2
 
   '@nestjs/platform-express@12.6.3(@nestjs/common@12.6.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@11.0.0))(@nestjs/core@12.6.3)(rxjs@7.8.2)(supports-color@11.0.0)':
@@ -7922,7 +7922,7 @@ snapshots:
       bson: 7.3.4
       mongodb-connection-string-url: 7.0.3
 
-  mongoose@9.13.3:
+  mongoose@9.13.4:
     dependencies:
       '@standard-schema/spec': 1.1.0
       kareem: 3.4.1
