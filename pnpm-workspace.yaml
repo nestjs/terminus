@@ -49,7 +49,7 @@ catalog:
   "kafkajs": "^2.2.4"
   "lint-staged": "17.7.0"
   "mongoose": "9.13.4"
-  "mysql2": "3.26.1"
+  "mysql2": "3.26.6"
   "portfinder": "1.0.38"
   "oxfmt": "0.82.0"
   "prisma": "7.10.1"
