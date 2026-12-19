@@ -55,7 +55,7 @@ catalog:
   "prisma": "7.10.1"
   "reflect-metadata": "0.2.2"
   "release-it": "21.2.0"
-  "rimraf": "6.1.4"
+  "rimraf": "6.1.5"
   "sequelize": "6.37.8"
   "sequelize-typescript": "2.1.6"
   "supertest": "7.3.2"
