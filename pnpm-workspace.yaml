@@ -51,7 +51,7 @@ catalog:
   "mongoose": "9.13.6"
   "mysql2": "3.26.6"
   "portfinder": "1.0.38"
-  "oxfmt": "0.82.0"
+  "oxfmt": "0.83.0"
   "prisma": "7.10.1"
   "reflect-metadata": "0.2.2"
   "release-it": "21.2.0"
