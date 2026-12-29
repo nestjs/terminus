@@ -100,6 +100,23 @@ describe.each(Object.entries(clients))(
   },
 );
 
+it('reports every reason when no address of the host is reachable', async () => {
+  // What native fetch throws for a host with an IPv4 and an IPv6 address
+  const cause = new AggregateError([
+    new Error('connect ECONNREFUSED 127.0.0.1:9999'),
+    new Error('connect ECONNREFUSED ::1:9999'),
+  ]);
+  const fetch = () => Promise.reject(new TypeError('fetch failed', { cause }));
+
+  const result = await indicator.pingCheck('dep', closed, { fetch });
+
+  expect(result.dep).toMatchObject({
+    status: 'down',
+    message:
+      'fetch failed: connect ECONNREFUSED 127.0.0.1:9999; connect ECONNREFUSED ::1:9999',
+  });
+});
+
 describe('FetchHealthIndicator#pingCheck with verify', () => {
   it('does not treat a cancel property in a decoded JSON body as stream cleanup', async () => {
     const result = await indicator.pingCheck('dep', `${base}/json`, {

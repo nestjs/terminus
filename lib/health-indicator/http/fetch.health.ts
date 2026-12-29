@@ -195,7 +195,7 @@ function statusOf(err: any): HttpResponseLike | undefined {
 /** Native fetch says only "fetch failed"; the reason is in `cause`. */
 function withCause(err: unknown) {
   if (err instanceof TypeError && err.cause instanceof Error) {
-    return new Error(`${err.message}: ${err.cause.message}`);
+    return new Error(`${err.message}: ${errorMessage(err.cause)}`);
   }
   return err;
 }

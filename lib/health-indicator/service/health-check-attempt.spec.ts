@@ -86,6 +86,20 @@ describe('HealthCheckAttempt', () => {
         },
         'string error',
       ],
+      [
+        'rejects with an AggregateError without a message',
+        async () => {
+          throw new AggregateError([new Error('IPv4'), new Error('IPv6')]);
+        },
+        'IPv4; IPv6',
+      ],
+      [
+        'rejects with an AggregateError without any reason',
+        async () => {
+          throw new AggregateError([Object.create(null)]);
+        },
+        'AggregateError',
+      ],
     ])('should return down when the function %s', async (_, fn, message) => {
       expect(await session.attempt(fn)).toEqual({
         test: { status: 'down', message, responseTime: expect.any(Number) },
