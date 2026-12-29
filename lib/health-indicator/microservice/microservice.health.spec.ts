@@ -377,6 +377,20 @@ describe('MicroserviceHealthIndicator.kafkaConsumerCheck', () => {
     });
   });
 
+  it('ignores a gRPC microservice, whose status can not be read', async () => {
+    app.connectMicroservice<MicroserviceOptions>({
+      transport: Transport.GRPC,
+      options: { package: 'test', protoPath: 'test.proto' },
+    });
+    const { server } = createServer();
+    app.connectMicroservice<MicroserviceOptions>({ strategy: server });
+    await server.listen(() => {});
+
+    expect(await microservice.kafkaConsumerCheck('kafka')).toEqual({
+      kafka: up,
+    });
+  });
+
   it('asks for the server when @nestjs/core has no registry of the microservices', async () => {
     Object.assign(app.get(ModulesContainer), {
       getRpcTargetRegistry: undefined,

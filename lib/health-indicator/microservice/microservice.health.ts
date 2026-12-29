@@ -195,8 +195,9 @@ export class MicroserviceHealthIndicator implements OnModuleInit {
         KafkaServerLike & { transportId?: unknown }
       >(),
     ).filter(
-      ({ transportId, status }) =>
-        transportId === Transport.KAFKA && isObservable(status),
+      // Not destructured, as the "status" getter of a gRPC server throws
+      (server) =>
+        server.transportId === Transport.KAFKA && isObservable(server.status),
     );
   }
 
