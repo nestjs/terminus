@@ -54,7 +54,7 @@ catalog:
   "oxfmt": "0.84.0"
   "prisma": "7.10.1"
   "reflect-metadata": "0.2.2"
-  "release-it": "21.2.0"
+  "release-it": "21.3.0"
   "rimraf": "6.1.6"
   "sequelize": "6.37.8"
   "sequelize-typescript": "2.1.6"
