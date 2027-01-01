@@ -268,8 +268,8 @@ catalogs:
       specifier: 5.0.1
       version: 5.0.1
     amqplib:
-      specifier: 2.4.4
-      version: 2.4.4
+      specifier: 2.4.5
+      version: 2.4.5
     axios:
       specifier: ^1.21.1
       version: 1.23.0
@@ -403,7 +403,7 @@ importers:
         version: 1.0.0(@nestjs/common@12.6.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@11.0.0))(@nestjs/core@12.6.3)(reflect-metadata@0.2.2)
       '@nestjs/microservices':
         specifier: 'catalog:'
-        version: 12.6.3(@grpc/grpc-js@1.14.7)(@nestjs/common@12.6.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@11.0.0))(@nestjs/core@12.6.3)(amqp-connection-manager@5.0.1(amqplib@2.4.4))(amqplib@2.4.4)(ioredis@6.2.0(supports-color@11.0.0))(kafkajs@2.2.4)(reflect-metadata@0.2.2)(rxjs@7.8.2)
+        version: 12.6.3(@grpc/grpc-js@1.14.7)(@nestjs/common@12.6.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@11.0.0))(@nestjs/core@12.6.3)(amqp-connection-manager@5.0.1(amqplib@2.4.5))(amqplib@2.4.5)(ioredis@6.2.0(supports-color@11.0.0))(kafkajs@2.2.4)(reflect-metadata@0.2.2)(rxjs@7.8.2)
       '@nestjs/mongoose':
         specifier: 'catalog:'
         version: 12.0.3(@nestjs/common@12.6.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@11.0.0))(@nestjs/core@12.6.3)(mongoose@9.13.6)(rxjs@7.8.2)
@@ -445,10 +445,10 @@ importers:
         version: 7.2.1
       amqp-connection-manager:
         specifier: 'catalog:'
-        version: 5.0.1(amqplib@2.4.4)
+        version: 5.0.1(amqplib@2.4.5)
       amqplib:
         specifier: 'catalog:'
-        version: 2.4.4
+        version: 2.4.5
       axios:
         specifier: 'catalog:'
         version: 1.23.0(debug@4.4.3(supports-color@11.0.0))(supports-color@11.0.0)
@@ -609,7 +609,7 @@ importers:
         version: 12.6.3(@nestjs/common@12.6.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@11.0.0))(@nestjs/microservices@12.6.3)(@nestjs/platform-express@12.6.3)(reflect-metadata@0.2.2)(rxjs@7.8.2)
       '@nestjs/microservices':
         specifier: 'catalog:'
-        version: 12.6.3(@grpc/grpc-js@1.14.7)(@nestjs/common@12.6.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@11.0.0))(@nestjs/core@12.6.3)(amqp-connection-manager@5.0.1(amqplib@2.4.4))(amqplib@2.4.4)(ioredis@6.2.0(supports-color@11.0.0))(kafkajs@2.2.4)(reflect-metadata@0.2.2)(rxjs@7.8.2)
+        version: 12.6.3(@grpc/grpc-js@1.14.7)(@nestjs/common@12.6.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@11.0.0))(@nestjs/core@12.6.3)(amqp-connection-manager@5.0.1(amqplib@2.4.5))(amqplib@2.4.5)(ioredis@6.2.0(supports-color@11.0.0))(kafkajs@2.2.4)(reflect-metadata@0.2.2)(rxjs@7.8.2)
       '@nestjs/platform-express':
         specifier: 'catalog:'
         version: 12.6.3(@nestjs/common@12.6.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@11.0.0))(@nestjs/core@12.6.3)(rxjs@7.8.2)(supports-color@11.0.0)
@@ -707,7 +707,7 @@ importers:
         version: 12.6.3(@nestjs/common@12.6.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@11.0.0))(@nestjs/microservices@12.6.3)(@nestjs/platform-express@12.6.3)(reflect-metadata@0.2.2)(rxjs@7.8.2)
       '@nestjs/microservices':
         specifier: 'catalog:'
-        version: 12.6.3(@grpc/grpc-js@1.14.7)(@nestjs/common@12.6.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@11.0.0))(@nestjs/core@12.6.3)(amqp-connection-manager@5.0.1(amqplib@2.4.4))(amqplib@2.4.4)(ioredis@6.2.0(supports-color@11.0.0))(kafkajs@2.2.4)(reflect-metadata@0.2.2)(rxjs@7.8.2)
+        version: 12.6.3(@grpc/grpc-js@1.14.7)(@nestjs/common@12.6.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@11.0.0))(@nestjs/core@12.6.3)(amqp-connection-manager@5.0.1(amqplib@2.4.5))(amqplib@2.4.5)(ioredis@6.2.0(supports-color@11.0.0))(kafkajs@2.2.4)(reflect-metadata@0.2.2)(rxjs@7.8.2)
       '@nestjs/platform-express':
         specifier: 'catalog:'
         version: 12.6.3(@nestjs/common@12.6.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@11.0.0))(@nestjs/core@12.6.3)(rxjs@7.8.2)(supports-color@11.0.0)
@@ -2756,8 +2756,8 @@ packages:
     peerDependencies:
       amqplib: '*'
 
-  amqplib@2.4.4:
-    resolution: {integrity: sha512-IY11nvnVG1rGFqWt6Wb6HST5DjEF0lkstjqonhyfVFn4ASsQwcAqPUdgP0lpCxHRYU8w+BaVz8ZCqkxrhrnI4Q==}
+  amqplib@2.4.5:
+    resolution: {integrity: sha512-AlwqUug9rpP4BG2lHETDUVS6J5VDyUPUeRWkJA7NVuKu7QGKFYFs3/U0ztYoSq2RYn3sq45M7z1/9vxGg8HXPA==}
     engines: {node: '>=18'}
 
   ansi-regex@5.0.1:
@@ -5763,7 +5763,7 @@ snapshots:
       tslib: 2.9.1
       uid: 2.0.2
     optionalDependencies:
-      '@nestjs/microservices': 12.6.3(@grpc/grpc-js@1.14.7)(@nestjs/common@12.6.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@11.0.0))(@nestjs/core@12.6.3)(amqp-connection-manager@5.0.1(amqplib@2.4.4))(amqplib@2.4.4)(ioredis@6.2.0(supports-color@11.0.0))(kafkajs@2.2.4)(reflect-metadata@0.2.2)(rxjs@7.8.2)
+      '@nestjs/microservices': 12.6.3(@grpc/grpc-js@1.14.7)(@nestjs/common@12.6.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@11.0.0))(@nestjs/core@12.6.3)(amqp-connection-manager@5.0.1(amqplib@2.4.5))(amqplib@2.4.5)(ioredis@6.2.0(supports-color@11.0.0))(kafkajs@2.2.4)(reflect-metadata@0.2.2)(rxjs@7.8.2)
       '@nestjs/platform-express': 12.6.3(@nestjs/common@12.6.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@11.0.0))(@nestjs/core@12.6.3)(rxjs@7.8.2)(supports-color@11.0.0)
 
   '@nestjs/http-client@1.0.0(@nestjs/common@12.6.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@11.0.0))(@nestjs/core@12.6.3)(reflect-metadata@0.2.2)':
@@ -5780,7 +5780,7 @@ snapshots:
       class-transformer: 0.5.1
       class-validator: 0.15.1
 
-  '@nestjs/microservices@12.6.3(@grpc/grpc-js@1.14.7)(@nestjs/common@12.6.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@11.0.0))(@nestjs/core@12.6.3)(amqp-connection-manager@5.0.1(amqplib@2.4.4))(amqplib@2.4.4)(ioredis@6.2.0(supports-color@11.0.0))(kafkajs@2.2.4)(reflect-metadata@0.2.2)(rxjs@7.8.2)':
+  '@nestjs/microservices@12.6.3(@grpc/grpc-js@1.14.7)(@nestjs/common@12.6.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@11.0.0))(@nestjs/core@12.6.3)(amqp-connection-manager@5.0.1(amqplib@2.4.5))(amqplib@2.4.5)(ioredis@6.2.0(supports-color@11.0.0))(kafkajs@2.2.4)(reflect-metadata@0.2.2)(rxjs@7.8.2)':
     dependencies:
       '@nestjs/common': 12.6.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@11.0.0)
       '@nestjs/core': 12.6.3(@nestjs/common@12.6.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@11.0.0))(@nestjs/microservices@12.6.3)(@nestjs/platform-express@12.6.3)(reflect-metadata@0.2.2)(rxjs@7.8.2)
@@ -5790,8 +5790,8 @@ snapshots:
       tslib: 2.9.1
     optionalDependencies:
       '@grpc/grpc-js': 1.14.7
-      amqp-connection-manager: 5.0.1(amqplib@2.4.4)
-      amqplib: 2.4.4
+      amqp-connection-manager: 5.0.1(amqplib@2.4.5)
+      amqplib: 2.4.5
       ioredis: 6.2.0(supports-color@11.0.0)
       kafkajs: 2.2.4
 
@@ -5862,7 +5862,7 @@ snapshots:
       '@nestjs/core': 12.6.3(@nestjs/common@12.6.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@11.0.0))(@nestjs/microservices@12.6.3)(@nestjs/platform-express@12.6.3)(reflect-metadata@0.2.2)(rxjs@7.8.2)
       tslib: 2.9.1
     optionalDependencies:
-      '@nestjs/microservices': 12.6.3(@grpc/grpc-js@1.14.7)(@nestjs/common@12.6.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@11.0.0))(@nestjs/core@12.6.3)(amqp-connection-manager@5.0.1(amqplib@2.4.4))(amqplib@2.4.4)(ioredis@6.2.0(supports-color@11.0.0))(kafkajs@2.2.4)(reflect-metadata@0.2.2)(rxjs@7.8.2)
+      '@nestjs/microservices': 12.6.3(@grpc/grpc-js@1.14.7)(@nestjs/common@12.6.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@11.0.0))(@nestjs/core@12.6.3)(amqp-connection-manager@5.0.1(amqplib@2.4.5))(amqplib@2.4.5)(ioredis@6.2.0(supports-color@11.0.0))(kafkajs@2.2.4)(reflect-metadata@0.2.2)(rxjs@7.8.2)
       '@nestjs/platform-express': 12.6.3(@nestjs/common@12.6.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@11.0.0))(@nestjs/core@12.6.3)(rxjs@7.8.2)(supports-color@11.0.0)
 
   '@nestjs/typeorm@12.0.4(@nestjs/common@12.6.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@11.0.0))(@nestjs/core@12.6.3)(reflect-metadata@0.2.2)(rxjs@7.8.2)(typeorm@1.1.4(ioredis@6.2.0(supports-color@11.0.0))(mongodb@7.9.1)(mysql2@3.27.0(@types/node@26.6.12))(pg@8.23.1)(redis@6.4.0)(supports-color@11.0.0))':
@@ -6674,14 +6674,14 @@ snapshots:
       json-schema-traverse: 1.0.0
       require-from-string: 2.0.2
 
-  amqp-connection-manager@5.0.1(amqplib@2.4.4):
+  amqp-connection-manager@5.0.1(amqplib@2.4.5):
     dependencies:
       '@types/chai-as-promised': 8.0.2
-      amqplib: 2.4.4
+      amqplib: 2.4.5
       promise-breaker: 7.0.0
       typed-emitter: 2.1.0
 
-  amqplib@2.4.4: {}
+  amqplib@2.4.5: {}
 
   ansi-regex@5.0.1: {}
 
