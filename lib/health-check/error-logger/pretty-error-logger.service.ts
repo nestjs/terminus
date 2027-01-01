@@ -8,6 +8,14 @@ const RED = '\x1b[0m\x1b[31m';
 const YELLOW = '\x1b[0m\x1b[33m';
 const STOP_COLOR = '\x1b[0m';
 
+/**
+ * A `Date` or a `URL` has no enumerable properties, so it would be printed
+ * empty. Use its JSON value, which is also what the HTTP response contains.
+ */
+function toLoggable(value: any): unknown {
+  return typeof value?.toJSON === 'function' ? value.toJSON() : value;
+}
+
 @Injectable()
 export class PrettyErrorLogger implements ErrorLogger {
   private printIndent(level: number) {
@@ -19,7 +27,8 @@ export class PrettyErrorLogger implements ErrorLogger {
 
   private printIndicatorSummary(result: any, level = 0) {
     const messages: string[] = [];
-    for (const [key, value] of Object.entries(result)) {
+    for (const [key, rawValue] of Object.entries(result)) {
+      const value = toLoggable(rawValue);
       if (typeof value === 'object' && value !== null) {
         messages.push(
           `${this.printIndent(level)}${key}:\n${this.printIndicatorSummary(
