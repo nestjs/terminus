@@ -147,4 +147,31 @@ status: up
 foo: Symbol(TEST)${STOP_COLOR}
 `);
   });
+
+  it('should print the JSON value of dates and URLs', () => {
+    const message = prettyErrorLogger.getErrorMessage('message', {
+      dog: {
+        status: 'down',
+        lastWalk: new Date('2026-12-30T10:00:00.000Z'),
+        nested: { url: new URL('https://example.com/dog') },
+      },
+    });
+
+    expect(message).toBe(`message
+
+${RED}❌ dog
+status: down
+lastWalk: 2026-12-30T10:00:00.000Z
+nested:
+  - url: https://example.com/dog${STOP_COLOR}
+`);
+  });
+
+  it('should print an invalid date as null', () => {
+    const message = prettyErrorLogger.getErrorMessage('message', {
+      dog: { status: 'down', lastWalk: new Date(NaN) },
+    });
+
+    expect(message).toContain('lastWalk: null');
+  });
 });
