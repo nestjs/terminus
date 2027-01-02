@@ -20,11 +20,11 @@ before(async () => {
 
 after(() => app.close());
 
-test('GET /health pings the NestJS docs over HTTP', async () => {
+test('GET /health pings example.com over HTTP', async () => {
   const response = await fetch(`${await app.getUrl()}/health`);
 
   assert.equal(response.status, 200);
   assert.deepEqual((await response.json()).details, {
-    'nestjs-docs': { status: 'up' },
+    example: { status: 'up' },
   });
 });
