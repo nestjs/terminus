@@ -1,5 +1,7 @@
-import { Injectable, type OnModuleInit, Scope } from '@nestjs/common';
+import { Inject, Injectable, type OnModuleInit, Scope } from '@nestjs/common';
+import { ModulesContainer } from '@nestjs/core';
 import type * as NestJSMicroservices from '@nestjs/microservices';
+import { isObservable, type Observable } from 'rxjs';
 import { ignoreErrors } from '../../utils/ignoreErrors.js';
 import { loadPackage, type PropType, isError } from '../../utils/index.js';
 import { HealthIndicatorService } from '../service/health-indicator.service.js';
@@ -35,6 +37,46 @@ export type MicroserviceHealthIndicatorOptions<
 } & Partial<T>;
 
 /**
+ * The part of a Kafka microservice the indicator reads. Satisfied as-is by
+ * `ServerKafka` and by what `app.connectMicroservice()` returns.
+ *
+ * @publicApi
+ */
+export interface KafkaServerLike {
+  status: Observable<string>;
+}
+
+/**
+ * The options for `MicroserviceHealthIndicator.kafkaConsumerCheck()`
+ *
+ * @publicApi
+ */
+export interface KafkaConsumerCheckOptions {
+  /**
+   * The running Kafka microservice to check. Default: every Kafka
+   * microservice of the application, which needs `@nestjs/core` 11.1.4 or
+   * newer.
+   */
+  server?: KafkaServerLike;
+}
+
+/**
+ * The statuses of a consumer that works. A rebalance is part of normal
+ * operation, and Nest reports no status when it is over.
+ */
+const HEALTHY_CONSUMER_STATUSES = ['connected', 'rebalancing'];
+
+/**
+ * The values that a replaying observable has at the moment. It does not stay
+ * subscribed.
+ */
+function replayedValues<T>(source: Observable<T>): T[] {
+  const values: T[] = [];
+  source.subscribe((value) => values.push(value)).unsubscribe();
+  return values;
+}
+
+/**
  * The MicroserviceHealthIndicator is a health indicators
  * which is used for health checks related to microservices
  *
@@ -43,6 +85,10 @@ export type MicroserviceHealthIndicatorOptions<
  */
 @Injectable({ scope: Scope.TRANSIENT })
 export class MicroserviceHealthIndicator implements OnModuleInit {
+  // Not a constructor parameter, which would break the subclasses that call `super()`
+  @Inject(ModulesContainer)
+  private readonly modulesContainer!: ModulesContainer;
+
   constructor(
     private readonly healthIndicatorService: HealthIndicatorService,
   ) {}
@@ -132,5 +178,64 @@ export class MicroserviceHealthIndicator implements OnModuleInit {
         code: (error as { code?: string | number }).code,
       }))
       .withTimeout(options.timeout ?? 1000);
+  }
+
+  /**
+   * The Kafka microservices that run in this application
+   */
+  private async findKafkaServers(): Promise<KafkaServerLike[]> {
+    const { Transport } = await this.loadMicroservices();
+
+    if (!this.modulesContainer.getRpcTargetRegistry) {
+      throw new Error(
+        'Pass the Kafka microservice as the "server" option, or update @nestjs/core to 11.1.4 or newer',
+      );
+    }
+
+    return replayedValues(
+      this.modulesContainer.getRpcTargetRegistry<
+        KafkaServerLike & { transportId?: unknown }
+      >(),
+    ).filter(
+      // Not destructured, as the "status" getter of a gRPC server throws
+      (server) =>
+        server.transportId === Transport.KAFKA && isObservable(server.status),
+    );
+  }
+
+  /**
+   * Checks if the consumer of the Kafka microservice that runs in this
+   * application works. `pingCheck` can not tell: it connects a new producer.
+   *
+   * It is `down` when the consumer has not started, was stopped, is
+   * disconnected or has crashed. After a crash that kafkajs recovers from, it
+   * is `up` again once the consumer has reconnected.
+   *
+   * @param key The key which will be used for the result object
+   * @param options The options of the check
+   *
+   * @example
+   * microservice.kafkaConsumerCheck('kafka-consumer')
+   */
+  kafkaConsumerCheck<Key extends string = string>(
+    key: Key,
+    options: KafkaConsumerCheckOptions = {},
+  ) {
+    return this.healthIndicatorService.check(key).attempt(async () => {
+      const servers = options.server
+        ? [options.server]
+        : await this.findKafkaServers();
+
+      if (servers.length === 0) {
+        throw new Error('No Kafka microservice found in the application');
+      }
+
+      for (const { status } of servers) {
+        const current = replayedValues(status).at(-1) ?? 'not started';
+        if (!HEALTHY_CONSUMER_STATUSES.includes(current)) {
+          throw new Error(`Kafka consumer is ${current}`);
+        }
+      }
+    });
   }
 }

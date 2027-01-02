@@ -1,7 +1,14 @@
 import { expectTypeOf } from 'vitest';
 import net from 'node:net';
-import { Transport } from '@nestjs/microservices';
+import { type INestApplication } from '@nestjs/common';
+import { ModulesContainer } from '@nestjs/core';
+import {
+  type MicroserviceOptions,
+  ServerKafka,
+  Transport,
+} from '@nestjs/microservices';
 import { Test } from '@nestjs/testing';
+import { Subject } from 'rxjs';
 import { MicroserviceHealthIndicator } from './microservice.health.js';
 import { loadPackage } from '../../utils/checkPackage.util.js';
 import { HealthIndicatorService } from '../service/health-indicator.service.js';
@@ -233,5 +240,197 @@ describe('MicroserviceHealthIndicator', () => {
 
       expect(given.options).toEqual({ urls: ['amqp://localhost:5672'] });
     });
+  });
+});
+
+describe('MicroserviceHealthIndicator.kafkaConsumerCheck', () => {
+  const events = {
+    CONNECT: 'consumer.connect',
+    DISCONNECT: 'consumer.disconnect',
+    REBALANCING: 'consumer.rebalancing',
+    STOP: 'consumer.stop',
+    CRASH: 'consumer.crash',
+  };
+
+  /** A real `ServerKafka` on a Kafka client that needs no broker */
+  function createServer() {
+    const listeners = new Map<string, () => void>();
+    const emit = (...names: (keyof typeof events)[]) =>
+      names.forEach((name) => listeners.get(events[name])?.());
+
+    const server = new ServerKafka({});
+    vi.spyOn(server, 'createClient').mockResolvedValue({
+      consumer: () => ({
+        events,
+        on: (event: string, listener: () => void) =>
+          listeners.set(event, listener),
+        connect: async () => emit('CONNECT'),
+        run: async () => {},
+        disconnect: async () => emit('STOP', 'DISCONNECT'),
+      }),
+      producer: () => ({
+        events: {},
+        on: () => {},
+        connect: async () => {},
+        disconnect: async () => {},
+      }),
+    });
+    return { server, emit };
+  }
+
+  const up = { status: 'up', responseTime: expect.any(Number) };
+  const down = (message: string) => ({
+    status: 'down',
+    message,
+    responseTime: expect.any(Number),
+  });
+
+  let app: INestApplication;
+  let microservice: MicroserviceHealthIndicator;
+
+  beforeEach(async () => {
+    vi.mocked(loadPackage).mockResolvedValue(
+      await import('@nestjs/microservices'),
+    );
+    const moduleRef = await Test.createTestingModule({
+      providers: [MicroserviceHealthIndicator, HealthIndicatorService],
+    }).compile();
+    app = moduleRef.createNestApplication();
+    microservice = await app.resolve(MicroserviceHealthIndicator);
+  });
+
+  afterEach(() => app.close());
+
+  it('is up while the consumer is connected', async () => {
+    app.connectMicroservice<MicroserviceOptions>({
+      strategy: createServer().server,
+    });
+    await app.startAllMicroservices();
+
+    expect(await microservice.kafkaConsumerCheck('kafka')).toEqual({
+      kafka: up,
+    });
+  });
+
+  it('is down before the consumer has started', async () => {
+    app.connectMicroservice<MicroserviceOptions>({
+      strategy: createServer().server,
+    });
+
+    expect(await microservice.kafkaConsumerCheck('kafka')).toEqual({
+      kafka: down('Kafka consumer is not started'),
+    });
+  });
+
+  it('is down after a crash and up again once kafkajs has restarted the consumer', async () => {
+    const { server, emit } = createServer();
+    app.connectMicroservice<MicroserviceOptions>({ strategy: server });
+    await app.startAllMicroservices();
+
+    emit('STOP', 'DISCONNECT', 'CRASH');
+    expect(await microservice.kafkaConsumerCheck('kafka')).toEqual({
+      kafka: down('Kafka consumer is crashed'),
+    });
+
+    emit('CONNECT');
+    expect(await microservice.kafkaConsumerCheck('kafka')).toEqual({
+      kafka: up,
+    });
+  });
+
+  it('stays up during and after a rebalance', async () => {
+    const { server, emit } = createServer();
+    app.connectMicroservice<MicroserviceOptions>({ strategy: server });
+    await app.startAllMicroservices();
+
+    emit('REBALANCING');
+
+    expect(await microservice.kafkaConsumerCheck('kafka')).toEqual({
+      kafka: up,
+    });
+  });
+
+  it('is down when the consumer was stopped or closed', async () => {
+    const { server, emit } = createServer();
+    app.connectMicroservice<MicroserviceOptions>({ strategy: server });
+    await app.startAllMicroservices();
+
+    emit('STOP');
+    expect(await microservice.kafkaConsumerCheck('kafka')).toEqual({
+      kafka: down('Kafka consumer is stopped'),
+    });
+
+    await server.close();
+    expect(await microservice.kafkaConsumerCheck('kafka')).toEqual({
+      kafka: down('Kafka consumer is disconnected'),
+    });
+  });
+
+  it('checks every Kafka microservice, or only the given one', async () => {
+    const healthy = createServer();
+    const crashed = createServer();
+    app.connectMicroservice<MicroserviceOptions>({ strategy: healthy.server });
+    const crashedMicroservice = app.connectMicroservice<MicroserviceOptions>({
+      strategy: crashed.server,
+    });
+    await app.startAllMicroservices();
+    crashed.emit('CRASH');
+
+    expect(await microservice.kafkaConsumerCheck('all')).toEqual({
+      all: down('Kafka consumer is crashed'),
+    });
+    expect(
+      await microservice.kafkaConsumerCheck('one', { server: healthy.server }),
+    ).toEqual({ one: up });
+    expect(
+      await microservice.kafkaConsumerCheck('other', {
+        server: crashedMicroservice,
+      }),
+    ).toEqual({ other: down('Kafka consumer is crashed') });
+  });
+
+  it('is down when the application has no Kafka microservice', async () => {
+    app.connectMicroservice<MicroserviceOptions>({
+      transport: Transport.TCP,
+      options: { port: 0 },
+    });
+
+    expect(await microservice.kafkaConsumerCheck('kafka')).toEqual({
+      kafka: down('No Kafka microservice found in the application'),
+    });
+  });
+
+  it('ignores a gRPC microservice, whose status can not be read', async () => {
+    app.connectMicroservice<MicroserviceOptions>({
+      transport: Transport.GRPC,
+      options: { package: 'test', protoPath: 'test.proto' },
+    });
+    const { server } = createServer();
+    app.connectMicroservice<MicroserviceOptions>({ strategy: server });
+    await server.listen(() => {});
+
+    expect(await microservice.kafkaConsumerCheck('kafka')).toEqual({
+      kafka: up,
+    });
+  });
+
+  it('asks for the server when @nestjs/core has no registry of the microservices', async () => {
+    Object.assign(app.get(ModulesContainer), {
+      getRpcTargetRegistry: undefined,
+    });
+
+    expect(await microservice.kafkaConsumerCheck('kafka')).toEqual({
+      kafka: down(
+        'Pass the Kafka microservice as the "server" option, or update @nestjs/core to 11.1.4 or newer',
+      ),
+    });
+  });
+
+  it('does not stay subscribed to the status', async () => {
+    const status = new Subject<string>();
+
+    await microservice.kafkaConsumerCheck('kafka', { server: { status } });
+
+    expect(status.observed).toBe(false);
   });
 });
