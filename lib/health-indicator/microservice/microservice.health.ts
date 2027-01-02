@@ -123,7 +123,9 @@ export class MicroserviceHealthIndicator implements OnModuleInit {
         try {
           await this.pingMicroservice(clientOptions, signal);
         } catch (err) {
-          throw isError(err) ? err : new Error(`${key} is not available`);
+          throw isError(err) || err instanceof AggregateError
+            ? err
+            : new Error(`${key} is not available`);
         }
       })
       .withFailureData((error): { code?: string | number } => ({

@@ -71,6 +71,29 @@ describe('MicroserviceHealthIndicator', () => {
     expect(clientMock.close).toHaveBeenCalledTimes(1);
   });
 
+  it('reports the reason when no address of the host is reachable', async () => {
+    // Node.js rejects with an AggregateError without a message
+    const error = new AggregateError([
+      new Error('connect ECONNREFUSED 127.0.0.1:8889'),
+      new Error('connect ECONNREFUSED ::1:8889'),
+    ]);
+    clientMock.connect.mockRejectedValue(
+      Object.assign(error, { code: 'ECONNREFUSED' }),
+    );
+
+    const result = await microservice.pingCheck('tcp', options);
+
+    expect(result).toEqual({
+      tcp: {
+        status: 'down',
+        message:
+          'connect ECONNREFUSED 127.0.0.1:8889; connect ECONNREFUSED ::1:8889',
+        code: 'ECONNREFUSED',
+        responseTime: expect.any(Number),
+      },
+    });
+  });
+
   it('closes the client when connect does not settle before the timeout', async () => {
     // e.g. a TCP connect to a host that drops the SYN hangs for minutes
     clientMock.connect.mockReturnValue(new Promise(() => {}));
